@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
     // Validation des inputs
     if (!client_nom || client_nom.trim().length < 2) 
       return NextResponse.json({ success: false, error: "Nom invalide" }, { status: 400 })
-    if (!client_email || !/^[^s@]+@[^s@]+.[^s@]+$/.test(client_email))
+    if (!client_email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(client_email))
       return NextResponse.json({ success: false, error: "Email invalide" }, { status: 400 })
     if (!client_telephone || client_telephone.trim().length < 8)
       return NextResponse.json({ success: false, error: "Téléphone invalide" }, { status: 400 })
