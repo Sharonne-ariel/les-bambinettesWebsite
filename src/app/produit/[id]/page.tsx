@@ -79,7 +79,7 @@ export default function PageProduit() {
     if (!tailleSelectionnee) { setErreur(locale === 'fr' ? 'Veuillez sélectionner une taille' : 'Please select a size'); return }
     if (!couleurSelectionnee) { setErreur(locale === 'fr' ? 'Veuillez sélectionner une couleur' : 'Please select a color'); return }
     setErreur('')
-    addItem({ id: produit.id, nom: produit.nom, code_produit: produit.code_produit, categorie: produit.categorie, taille: tailleSelectionnee, couleur: couleurSelectionnee, quantite: 1, prix: produit.prix || undefined })
+    addItem({ id: produit.id, nom: produit.nom, code_produit: produit.code_produit, categorie: produit.categorie, taille: tailleSelectionnee, couleur: couleurSelectionnee, quantite: 1, prix: (produit.prix_solde && (!produit.date_fin_solde || new Date(produit.date_fin_solde) > new Date())) ? produit.prix_solde : produit.prix || undefined })
     setAjoute(true)
     setTimeout(() => setAjoute(false), 2000)
   }
@@ -150,9 +150,9 @@ export default function PageProduit() {
             <div className="flex flex-col justify-center">
               <p className="text-xs text-gray-400 tracking-widest uppercase mb-2">{produit.code_produit} · {produit.categorie}</p>
               <h1 className="text-3xl md:text-4xl font-bold mb-3">{produit.nom}</h1>
-              {produit.prix && (
-                <p className="text-2xl font-bold mb-6">{produit.prix} USD</p>
-              )}
+              {(() => { const enSolde = produit.prix_solde && (!produit.date_fin_solde || new Date(produit.date_fin_solde) > new Date()); return produit.prix ? (<div className="flex items-center gap-3 mb-6 flex-wrap">{enSolde && <span className="bg-red-500 text-white text-xs px-2 py-1 font-bold tracking-widest uppercase">SOLDE</span>}{enSolde ? (<><span className="text-2xl font-bold text-red-500">{produit.prix_solde} USD</span><span className="text-lg text-gray-400 line-through">{produit.prix} USD</span></>) : (<span className="text-2xl font-bold">{produit.prix} USD</span>)}</div>) : null; })()}
+
+
               <p className="text-gray-600 leading-relaxed mb-8">{produit.description}</p>
 
               {/* Tailles */}

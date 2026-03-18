@@ -16,7 +16,7 @@ const PRODUIT_VIDE = {
   nom: '', code_produit: '', categorie: 'Vêtements', description: '',
   tailles: [] as string[], couleurs: [] as string[],
   est_nouveaute: false, est_bestseller: false, actif: true,
-  type_commande: 'whatsapp', images: [] as string[], prix: '', delai_livraison: 'standard',
+  type_commande: 'whatsapp', images: [] as string[], prix: '', delai_livraison: 'standard', prix_solde: '', date_fin_solde: '',
 }
 
 export default function AdminProduits() {
@@ -49,7 +49,7 @@ export default function AdminProduits() {
         tailles: produit.tailles || [], couleurs: produit.couleurs || [],
         est_nouveaute: produit.est_nouveaute || false, est_bestseller: produit.est_bestseller || false,
         actif: produit.actif !== false, type_commande: produit.type_commande || 'whatsapp', delai_livraison: produit.delai_livraison || 'standard',
-        images: produit.images || [], prix: produit.prix || '',
+        images: produit.images || [], prix: produit.prix || '', prix_solde: produit.prix_solde || '', date_fin_solde: produit.date_fin_solde ? produit.date_fin_solde.slice(0, 16) : '',
       })
     } else {
       setEditProduit(null)
@@ -124,6 +124,8 @@ export default function AdminProduits() {
       type_commande: form.type_commande,
       delai_livraison: (form as any).delai_livraison || 'standard',
       prix: form.prix ? parseFloat(form.prix) : null,
+      prix_solde: form.prix_solde ? parseFloat(form.prix_solde) : null,
+      date_fin_solde: form.date_fin_solde || null,
       images: allImages,
     }
 
@@ -264,6 +266,17 @@ export default function AdminProduits() {
                   <label className="text-xs tracking-widest uppercase text-gray-500 block mb-2">Prix (USD)</label>
                   <input type="number" value={form.prix} onChange={e => setForm({...form, prix: e.target.value})}
                     className="w-full border border-gray-200 px-3 py-2 text-sm focus:border-black outline-none" placeholder="0.00" step="0.01" />
+                </div>
+                <div>
+                  <label className="text-xs tracking-widest uppercase text-gray-500 block mb-2">Prix solde (USD) — optionnel</label>
+                  <input type="number" value={form.prix_solde} onChange={e => setForm({...form, prix_solde: e.target.value})}
+                    className="w-full border border-red-200 px-3 py-2 text-sm focus:border-red-500 outline-none" placeholder="Prix promotionnel" step="0.01" />
+                </div>
+                <div>
+                  <label className="text-xs tracking-widest uppercase text-gray-500 block mb-2">Fin de la promo — optionnel</label>
+                  <input type="datetime-local" value={form.date_fin_solde} onChange={e => setForm({...form, date_fin_solde: e.target.value})}
+                    className="w-full border border-gray-200 px-3 py-2 text-sm focus:border-black outline-none" />
+                  <p className="text-xs text-gray-400 mt-1">Laisser vide = promo permanente</p>
                 </div>
                 <div>
                   <label className="text-xs tracking-widest uppercase text-gray-500 block mb-2">Commande via</label>

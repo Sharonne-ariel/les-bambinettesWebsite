@@ -134,9 +134,9 @@ export default function Catalogue() {
                   {/* Infos */}
                   <p className="text-xs text-gray-400 mb-1">{produit.code_produit}</p>
                   <h3 className="text-sm font-medium group-hover:underline leading-tight mb-1">{produit.nom}</h3>
-                  {produit.prix && (
-                    <p className="text-sm font-bold">{produit.prix} USD</p>
-                  )}
+                  {(() => { const enSolde = produit.prix_solde && (!produit.date_fin_solde || new Date(produit.date_fin_solde) > new Date()); return produit.prix ? (<div className="flex items-center gap-2 mt-1">{enSolde && <span className="text-xs bg-red-500 text-white px-1.5 py-0.5 font-bold">SOLDE</span>}{enSolde ? (<><span className="text-sm font-bold text-red-500">{produit.prix_solde} USD</span><span className="text-xs text-gray-400 line-through ml-1">{produit.prix} USD</span></>) : (<span className="text-sm font-bold">{produit.prix} USD</span>)}</div>) : null; })()}
+
+
                 </Link>
               ))}
             </div>
