@@ -113,7 +113,7 @@ export async function POST(request: NextRequest) {
     // Email confirmation client
     try {
       await resend.emails.send({
-        from: 'Les Bambinettes <onboarding@resend.dev>',
+        from: 'Les Bambinettes <noreply@lesbambinettes.com>',
         to: client_email,
         subject: `Commande reçue — ${numero_commande}`,
         html: `
