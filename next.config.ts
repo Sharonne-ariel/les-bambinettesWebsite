@@ -2,7 +2,13 @@ import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
   images: {
-    domains: ['efbvojwshsgqaoabzesz.supabase.co'],
+    remotePatterns: [
+      {
+        protocol: 'https',
+        hostname: 'efbvojwshsgqaoabzesz.supabase.co',
+        pathname: '/storage/v1/object/public/**',
+      },
+    ],
   },
   async headers() {
     return [
