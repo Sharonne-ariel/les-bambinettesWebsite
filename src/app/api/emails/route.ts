@@ -75,7 +75,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string }> =
         </div>
         <p>Merci de votre confiance ! Partagez votre expérience sur Instagram @les_bambinettes 🩷</p>
         <div style="margin:24px 0;padding:16px;background:#fdf2f8;border:1px solid #f9a8d4;">
-          <p style="margin:0;font-size:13px;">📱 WhatsApp : +243 841 311 658</p>
+          <p style="margin:0;font-size:13px;">📱 WhatsApp : +243 897 651 509</p>
           <p style="margin:8px 0 0;font-size:13px;">📸 Instagram : @les_bambinettes</p>
         </div>
         <p style="margin-top:32px;font-size:13px;color:#999;">L'équipe Les Bambinettes ✨</p>
@@ -92,7 +92,7 @@ const TEMPLATES: Record<string, (d: any) => { subject: string; html: string }> =
         <p>Nous n'avons pas pu valider votre commande <strong>${d.numero_commande}</strong>. Cela peut être dû à un problème avec votre reçu de paiement.</p>
         <p>Contactez-nous pour régulariser la situation :</p>
         <div style="margin:24px 0;padding:16px;background:#fef2f2;border:1px solid #fca5a5;">
-          <p style="margin:0;font-size:13px;">📱 WhatsApp : +243 841 311 658</p>
+          <p style="margin:0;font-size:13px;">📱 WhatsApp : +243 897 651 509</p>
           <p style="margin:8px 0 0;font-size:13px;">📸 Instagram : @les_bambinettes</p>
         </div>
         <p style="margin-top:32px;font-size:13px;color:#999;">L'équipe Les Bambinettes</p>

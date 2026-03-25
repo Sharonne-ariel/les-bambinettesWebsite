@@ -13,7 +13,7 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 )
 
-const GENRES = ['Tous', 'Bébé', 'Fille', 'Garçon']
+const GENRES = ['Tous', 'Bébé', 'Fille', 'Garçon', 'Soldes']
 
 const SOUS_CATEGORIES: Record<string, string[]> = {
   'Garçon': ['Tous', 'Ensembles', 'T-shirts', 'Chemises', 'Pantalons', 'Culottes', 'Robes', 'Accessoires', 'Chaussures', 'Vêtements de fête', 'Sous-vêtements', 'Sacs à dos'],
@@ -53,7 +53,8 @@ export default function Catalogue() {
   }, [genre])
 
   const produitsFiltres = produits.filter(p => {
-    if (genre !== 'Tous' && p.genre !== genre) return false
+    if (genre === "Soldes") return p.prix_solde && (!p.date_fin_solde || new Date(p.date_fin_solde) > new Date())
+    if (genre !== "Tous" && p.genre !== genre) return false
     if (sousCategorie !== 'Tous' && p.sous_categorie !== sousCategorie) return false
     return true
   })
@@ -85,7 +86,7 @@ export default function Catalogue() {
           </div>
 
           {/* SOUS-CATÉGORIES */}
-          {genre !== 'Tous' && (
+          {genre !== 'Tous' && genre !== 'Soldes' && (
             <div className="max-w-6xl mx-auto px-6 pb-3 flex gap-2 overflow-x-auto border-t border-gray-50">
               <div className="flex gap-2 pt-2">
                 {SOUS_CATEGORIES[genre].map(sc => (

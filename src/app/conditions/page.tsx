@@ -165,8 +165,8 @@ export default function Conditions() {
               </h2>
               <p>
                 {locale === 'fr'
-                  ? 'Pour toute question, contactez-nous via WhatsApp au +243 841 311 658 ou sur Instagram @les_bambinettes.'
-                  : 'For any questions, contact us via WhatsApp at +243 841 311 658 or on Instagram @les_bambinettes.'}
+                  ? 'Pour toute question, contactez-nous via WhatsApp au +243 897 651 509 ou sur Instagram @les_bambinettes.'
+                  : 'For any questions, contact us via WhatsApp at +243 897 651 509 or on Instagram @les_bambinettes.'}
               </p>
             </div>
 
