@@ -13,20 +13,27 @@ const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
 )
 
-const CATEGORIES = ['Tous', 'Packs Naissance', 'Vêtements', 'Chaussures', 'Accessoires']
+const GENRES = ['Tous', 'Bébé', 'Fille', 'Garçon']
+
+const SOUS_CATEGORIES: Record<string, string[]> = {
+  'Garçon': ['Tous', 'Ensembles', 'T-shirts', 'Chemises', 'Pantalons', 'Culottes', 'Accessoires', 'Vêtements de fête', 'Sous-vêtements', 'Sacs à dos'],
+  'Fille': ['Tous', 'Ensembles', 'T-shirts', 'Chemises', 'Pantalons', 'Culottes', 'Accessoires', 'Vêtements de fête', 'Sous-vêtements', 'Sacs à dos'],
+  'Bébé': ['Tous', 'Bodies', 'Grenouillères', 'Ensembles', 'Packs naissance', 'Robes', 'Bonnets', 'Chaussettes', 'Chaussons', 'Chaussures', 'Couvertures', 'Sacs maternité'],
+}
 
 const IconCategorie = (categorie: string) => {
-  if (categorie === 'Packs Naissance') return <Gift size={40} strokeWidth={0.8} className="text-gray-300" />
-  if (categorie === 'Vêtements') return <Shirt size={40} strokeWidth={0.8} className="text-gray-300" />
-  if (categorie === 'Chaussures') return <Footprints size={40} strokeWidth={0.8} className="text-gray-300" />
-  return <Sparkles size={40} strokeWidth={0.8} className="text-gray-300" />
+  if (categorie?.includes('Pack') || categorie?.includes('naissance')) return <Gift size={40} strokeWidth={0.8} className="text-gray-300" />
+  if (categorie?.includes('Chaussure') || categorie?.includes('Chausson')) return <Footprints size={40} strokeWidth={0.8} className="text-gray-300" />
+  if (categorie?.includes('Accessoire') || categorie?.includes('Bonnet') || categorie?.includes('Sac')) return <Sparkles size={40} strokeWidth={0.8} className="text-gray-300" />
+  return <Shirt size={40} strokeWidth={0.8} className="text-gray-300" />
 }
 
 export default function Catalogue() {
   const { locale } = useLanguage()
   const [produits, setProduits] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
-  const [filtre, setFiltre] = useState('Tous')
+  const [genre, setGenre] = useState('Tous')
+  const [sousCategorie, setSousCategorie] = useState('Tous')
 
   useEffect(() => {
     const charger = async () => {
@@ -41,7 +48,15 @@ export default function Catalogue() {
     charger()
   }, [])
 
-  const produitsFiltres = filtre === 'Tous' ? produits : produits.filter(p => p.categorie === filtre)
+  useEffect(() => {
+    setSousCategorie('Tous')
+  }, [genre])
+
+  const produitsFiltres = produits.filter(p => {
+    if (genre !== 'Tous' && p.genre !== genre) return false
+    if (sousCategorie !== 'Tous' && p.sous_categorie !== sousCategorie) return false
+    return true
+  })
 
   return (
     <>
@@ -50,34 +65,53 @@ export default function Catalogue() {
 
         {/* HEADER */}
         <section className="bg-black text-white py-16 px-6 text-center">
-          <p className="text-xs tracking-[4px] uppercase text-gray-400 mb-3">
-            {locale === 'fr' ? 'Les Bambinettes' : 'Les Bambinettes'}
-          </p>
+          <p className="text-xs tracking-[4px] uppercase text-gray-400 mb-3">Les Bambinettes</p>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">
             {locale === 'fr' ? 'Catalogue' : 'Catalogue'}
           </h1>
         </section>
 
-        {/* FILTRES */}
+        {/* FILTRES GENRE */}
         <div className="sticky top-16 z-40 bg-white border-b border-gray-100">
           <div className="max-w-6xl mx-auto px-6 py-4 flex gap-2 overflow-x-auto">
-            {CATEGORIES.map(cat => (
-              <button key={cat} onClick={() => setFiltre(cat)}
-                className={`flex-shrink-0 text-xs px-4 py-2 tracking-widest uppercase border transition-colors ${
-                  filtre === cat ? 'bg-black text-white border-black' : 'border-gray-200 hover:border-black'
+            {GENRES.map(g => (
+              <button key={g} onClick={() => setGenre(g)}
+                className={`flex-shrink-0 text-xs px-5 py-2.5 tracking-widest uppercase border transition-colors font-medium ${
+                  genre === g ? 'bg-black text-white border-black' : 'border-gray-200 hover:border-black'
                 }`}>
-                {cat === 'Tous' ? (locale === 'fr' ? 'Tous' : 'All') : cat}
+                {g === 'Tous' ? (locale === 'fr' ? 'Tous' : 'All') : g}
               </button>
             ))}
           </div>
+
+          {/* SOUS-CATÉGORIES */}
+          {genre !== 'Tous' && (
+            <div className="max-w-6xl mx-auto px-6 pb-3 flex gap-2 overflow-x-auto border-t border-gray-50">
+              <div className="flex gap-2 pt-2">
+                {SOUS_CATEGORIES[genre].map(sc => (
+                  <button key={sc} onClick={() => setSousCategorie(sc)}
+                    className={`flex-shrink-0 text-xs px-3 py-1.5 tracking-widest uppercase transition-colors ${
+                      sousCategorie === sc ? 'text-black underline underline-offset-4 font-bold' : 'text-gray-400 hover:text-black'
+                    }`}>
+                    {sc === 'Tous' ? (locale === 'fr' ? 'Tout voir' : 'See all') : sc}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
         {/* GRILLE */}
         <section className="max-w-6xl mx-auto px-6 py-12">
+          {/* Résumé */}
+          <p className="text-xs text-gray-400 tracking-widest uppercase mb-6">
+            {loading ? '...' : `${produitsFiltres.length} ${locale === 'fr' ? 'article(s)' : 'item(s)'}`}
+          </p>
+
           {loading ? (
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {[...Array(8)].map((_, i) => (
-                <div key={i} className="aspect-square bg-gray-100 animate-pulse" />
+                <div key={i} className="aspect-[3/4] bg-gray-100 animate-pulse" />
               ))}
             </div>
           ) : produitsFiltres.length === 0 ? (
@@ -88,8 +122,7 @@ export default function Catalogue() {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
               {produitsFiltres.map(produit => (
                 <Link key={produit.id} href={`/produit/${produit.id}`} className="group">
-                  {/* Image */}
-                  <div className="aspect-square bg-gray-100 overflow-hidden relative mb-3">
+                  <div className="aspect-[3/4] bg-gray-100 overflow-hidden relative mb-3">
                     {produit.images?.[0] ? (
                       <>
                         <img src={produit.images[0]} alt={produit.nom}
@@ -101,11 +134,11 @@ export default function Catalogue() {
                       </>
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
-                        {IconCategorie(produit.categorie)}
+                        {IconCategorie(produit.sous_categorie || produit.categorie)}
                       </div>
                     )}
 
-                    {/* Badges */}
+                    {/* Badges haut */}
                     <div className="absolute top-2 left-2 flex flex-col gap-1">
                       {produit.est_nouveaute && (
                         <span className="bg-black text-white text-xs px-2 py-0.5 tracking-widest uppercase">
@@ -132,11 +165,24 @@ export default function Catalogue() {
                   </div>
 
                   {/* Infos */}
-                  <p className="text-xs text-gray-400 mb-1">{produit.code_produit}</p>
+                  <p className="text-xs text-gray-400 mb-0.5">{produit.code_produit}</p>
                   <h3 className="text-sm font-medium group-hover:underline leading-tight mb-1">{produit.nom}</h3>
-                  {(() => { const enSolde = produit.prix_solde && (!produit.date_fin_solde || new Date(produit.date_fin_solde) > new Date()); return produit.prix ? (<div className="flex items-center gap-2 mt-1">{enSolde && <span className="text-xs bg-red-500 text-white px-1.5 py-0.5 font-bold">SOLDE</span>}{enSolde ? (<><span className="text-sm font-bold text-red-500">{produit.prix_solde} USD</span><span className="text-xs text-gray-400 line-through ml-1">{produit.prix} USD</span></>) : (<span className="text-sm font-bold">{produit.prix} USD</span>)}</div>) : null; })()}
-
-
+                  {produit.sous_categorie && (
+                    <p className="text-xs text-gray-400 mb-1">{produit.sous_categorie}</p>
+                  )}
+                  {(() => {
+                    const enSolde = produit.prix_solde && (!produit.date_fin_solde || new Date(produit.date_fin_solde) > new Date())
+                    return produit.prix ? (
+                      <div className="flex items-center gap-2 mt-1">
+                        {enSolde && <span className="text-xs bg-red-500 text-white px-1.5 py-0.5 font-bold">SOLDE</span>}
+                        {enSolde ? (
+                          <><span className="text-sm font-bold text-red-500">{produit.prix_solde} USD</span><span className="text-xs text-gray-400 line-through ml-1">{produit.prix} USD</span></>
+                        ) : (
+                          <span className="text-sm font-bold">{produit.prix} USD</span>
+                        )}
+                      </div>
+                    ) : null
+                  })()}
                 </Link>
               ))}
             </div>

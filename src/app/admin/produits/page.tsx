@@ -16,7 +16,7 @@ const PRODUIT_VIDE = {
   nom: '', code_produit: '', categorie: 'Vêtements', description: '',
   tailles: [] as string[], couleurs: [] as string[],
   est_nouveaute: false, est_bestseller: false, actif: true,
-  type_commande: 'whatsapp', images: [] as string[], prix: '', delai_livraison: 'standard', prix_solde: '', date_fin_solde: '',
+  type_commande: 'whatsapp', images: [] as string[], prix: '', delai_livraison: 'standard', prix_solde: '', date_fin_solde: '', genre: 'Bébé', sous_categorie: 'Ensembles',
 }
 
 export default function AdminProduits() {
@@ -49,7 +49,7 @@ export default function AdminProduits() {
         tailles: produit.tailles || [], couleurs: produit.couleurs || [],
         est_nouveaute: produit.est_nouveaute || false, est_bestseller: produit.est_bestseller || false,
         actif: produit.actif !== false, type_commande: produit.type_commande || 'whatsapp', delai_livraison: produit.delai_livraison || 'standard',
-        images: produit.images || [], prix: produit.prix || '', prix_solde: produit.prix_solde || '', date_fin_solde: produit.date_fin_solde ? produit.date_fin_solde.slice(0, 16) : '',
+        images: produit.images || [], prix: produit.prix || '', prix_solde: produit.prix_solde || '', date_fin_solde: produit.date_fin_solde ? produit.date_fin_solde.slice(0, 16) : '', genre: produit.genre || 'Bébé', sous_categorie: produit.sous_categorie || 'Ensembles',
       })
     } else {
       setEditProduit(null)
@@ -115,6 +115,8 @@ export default function AdminProduits() {
       nom: form.nom,
       code_produit: form.code_produit,
       categorie: form.categorie,
+      genre: form.genre,
+      sous_categorie: form.sous_categorie,
       description: form.description,
       tailles: form.tailles,
       couleurs: form.couleurs,
@@ -255,6 +257,23 @@ export default function AdminProduits() {
               </div>
 
               <div className="grid grid-cols-3 gap-4">
+                <div>
+                  <label className="text-xs tracking-widest uppercase text-gray-500 block mb-2">Genre</label>
+                  <select value={form.genre} onChange={e => setForm({...form, genre: e.target.value, sous_categorie: "Ensembles"})}
+                    className="w-full border border-gray-200 px-3 py-2 text-sm focus:border-black outline-none">
+                    <option value="Bébé">Bébé</option>
+                    <option value="Fille">Fille</option>
+                    <option value="Garçon">Garçon</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="text-xs tracking-widest uppercase text-gray-500 block mb-2">Sous-catégorie</label>
+                  <select value={form.sous_categorie} onChange={e => setForm({...form, sous_categorie: e.target.value})}
+                    className="w-full border border-gray-200 px-3 py-2 text-sm focus:border-black outline-none">
+                    {form.genre === "Bébé" && ["Bodies","Grenouillères","Ensembles","Robes","Packs naissance","Bonnets","Chaussettes","Chaussons","Chaussures","Couvertures","Sacs maternité"].map(s => <option key={s}>{s}</option>)}
+                    {(form.genre === "Fille" || form.genre === "Garçon") && ["Ensembles","T-shirts","Chemises","Pantalons","Culottes","Accessoires","Vêtements de fête","Sous-vêtements","Sacs à dos"].map(s => <option key={s}>{s}</option>)}
+                  </select>
+                </div>
                 <div>
                   <label className="text-xs tracking-widest uppercase text-gray-500 block mb-2">Catégorie</label>
                   <select value={form.categorie} onChange={e => setForm({...form, categorie: e.target.value})}
