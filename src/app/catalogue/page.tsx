@@ -16,8 +16,8 @@ const supabase = createClient(
 const GENRES = ['Tous', 'Bébé', 'Fille', 'Garçon']
 
 const SOUS_CATEGORIES: Record<string, string[]> = {
-  'Garçon': ['Tous', 'Ensembles', 'T-shirts', 'Chemises', 'Pantalons', 'Culottes', 'Accessoires', 'Vêtements de fête', 'Sous-vêtements', 'Sacs à dos'],
-  'Fille': ['Tous', 'Ensembles', 'T-shirts', 'Chemises', 'Pantalons', 'Culottes', 'Accessoires', 'Vêtements de fête', 'Sous-vêtements', 'Sacs à dos'],
+  'Garçon': ['Tous', 'Ensembles', 'T-shirts', 'Chemises', 'Pantalons', 'Culottes', 'Robes', 'Accessoires', 'Chaussures', 'Vêtements de fête', 'Sous-vêtements', 'Sacs à dos'],
+  'Fille': ['Tous', 'Ensembles', 'T-shirts', 'Chemises', 'Pantalons', 'Culottes', 'Robes', 'Accessoires', 'Chaussures', 'Vêtements de fête', 'Sous-vêtements', 'Sacs à dos'],
   'Bébé': ['Tous', 'Bodies', 'Grenouillères', 'Ensembles', 'Packs naissance', 'Robes', 'Bonnets', 'Chaussettes', 'Chaussons', 'Chaussures', 'Couvertures', 'Sacs maternité'],
 }
 

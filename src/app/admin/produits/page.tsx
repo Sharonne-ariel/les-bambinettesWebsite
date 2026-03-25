@@ -271,7 +271,7 @@ export default function AdminProduits() {
                   <select value={form.sous_categorie} onChange={e => setForm({...form, sous_categorie: e.target.value})}
                     className="w-full border border-gray-200 px-3 py-2 text-sm focus:border-black outline-none">
                     {form.genre === "Bébé" && ["Bodies","Grenouillères","Ensembles","Robes","Packs naissance","Bonnets","Chaussettes","Chaussons","Chaussures","Couvertures","Sacs maternité"].map(s => <option key={s}>{s}</option>)}
-                    {(form.genre === "Fille" || form.genre === "Garçon") && ["Ensembles","T-shirts","Chemises","Pantalons","Culottes","Accessoires","Vêtements de fête","Sous-vêtements","Sacs à dos"].map(s => <option key={s}>{s}</option>)}
+                    {(form.genre === "Fille" || form.genre === "Garçon") && ["Ensembles","T-shirts","Chemises","Pantalons","Culottes","Robes","Accessoires","Chaussures","Vêtements de fête","Sous-vêtements","Sacs à dos"].map(s => <option key={s}>{s}</option>)}
                   </select>
                 </div>
                 <div>
