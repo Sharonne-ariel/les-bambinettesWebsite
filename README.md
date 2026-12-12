@@ -11,15 +11,15 @@ Customers browse the catalogue, order online or through WhatsApp, and track thei
 
 ## Screenshots
 
-![Home](screenshots/bambinettes-home.png)
+![Home](Screenshots/bambinettes-home.png)
 
-![Catalogue](screenshots/bambinettes-catalogue.png)
+![Catalogue](Screenshots/bambinettes-catalogue.png)
 
-![Sales](screenshots/bambinettes-sale.png)
+![Sales](Screenshots/bambinettes-sale.png)
 
-![Order tracking](screenshots/bambinettes-tracking.png)
+![Order tracking](Screenshots/bambinettes-tracking.png)
 
-![Contact](screenshots/bambinettes-contact.png)
+![Contact](Screenshots/bambinettes-contact.png)
 
 ---
 
